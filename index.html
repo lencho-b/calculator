@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РљР°Р»СЊРєСѓР»СЏС‚РѕСЂ СЃС‚РѕРёРјРѕСЃС‚Рё</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 16px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 25px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        #total {
+            color: #28a745;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .formula {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        /* РђРґР°РїС‚РёРІРЅРѕСЃС‚СЊ */
+        @media (max-width: 480px) {
+            .calculator-container {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            #total {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>РљР°Р»СЊРєСѓР»СЏС‚РѕСЂ СЃС‚РѕРёРјРѕСЃС‚Рё</h1>
+        
+        <div class="input-group">
+            <label for="pricePerSquare">РЎС‚РѕРёРјРѕСЃС‚СЊ Р·Р° РєРІР°РґСЂР°С‚РЅС‹Р№ РјРµС‚СЂ (СЂСѓР±):</label>
+            <input type="number" id="pricePerSquare" placeholder="Р’РІРµРґРёС‚Рµ СЃС‚РѕРёРјРѕСЃС‚СЊ" min="0" step="0.01">
+        </div>
+        
+        <div class="input-group">
+            <label for="area">РџР»РѕС‰Р°РґСЊ (РјВІ):</label>
+            <input type="number" id="area" placeholder="Р’РІРµРґРёС‚Рµ РїР»РѕС‰Р°РґСЊ" min="0" step="0.01">
+        </div>
+        
+        <button class="calculate-btn" onclick="calculateTotal()">Р Р°СЃСЃС‡РёС‚Р°С‚СЊ</button>
+        
+        <div class="result">
+            <h3>РС‚РѕРіРѕРІР°СЏ СЃС‚РѕРёРјРѕСЃС‚СЊ:</h3>
+            <div id="total">0 СЂСѓР±.</div>
+        </div>
+        
+        <div class="formula">
+            Р¤РѕСЂРјСѓР»Р°: (СЃС‚РѕРёРјРѕСЃС‚СЊ Р·Р° РјВІ Г— РїР»РѕС‰Р°РґСЊ) + 50,000 СЂСѓР±.
+        </div>
+    </div>
+
+    <script>
+        function calculateTotal() {
+            // РџРѕР»СѓС‡Р°РµРј Р·РЅР°С‡РµРЅРёСЏ РёР· РїРѕР»РµР№ РІРІРѕРґР°
+            const pricePerSquare = parseFloat(document.getElementById('pricePerSquare').value);
+            const area = parseFloat(document.getElementById('area').value);
+            
+            // РџСЂРѕРІРµСЂСЏРµРј, С‡С‚Рѕ РѕР±Р° РїРѕР»СЏ Р·Р°РїРѕР»РЅРµРЅС‹ РєРѕСЂСЂРµРєС‚РЅРѕ
+            if (isNaN(pricePerSquare) || isNaN(area)) {
+                alert('РџРѕР¶Р°Р»СѓР№СЃС‚Р°, Р·Р°РїРѕР»РЅРёС‚Рµ РѕР±Р° РїРѕР»СЏ РєРѕСЂСЂРµРєС‚РЅС‹РјРё С‡РёСЃР»Р°РјРё');
+                return;
+            }
+            
+            if (pricePerSquare < 0 || area < 0) {
+                alert('Р—РЅР°С‡РµРЅРёСЏ РЅРµ РјРѕРіСѓС‚ Р±С‹С‚СЊ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹РјРё');
+                return;
+            }
+            
+            // Р’С‹С‡РёСЃР»СЏРµРј РёС‚РѕРіРѕРІСѓСЋ СЃС‚РѕРёРјРѕСЃС‚СЊ РїРѕ С„РѕСЂРјСѓР»Рµ: С†РµРЅР° * РїР»РѕС‰Р°РґСЊ + 50000
+            const total = (pricePerSquare * area) + 50000;
+            
+            // Р¤РѕСЂРјР°С‚РёСЂСѓРµРј С‡РёСЃР»Рѕ СЃ РїСЂРѕР±РµР»Р°РјРё РјРµР¶РґСѓ С‚С‹СЃСЏС‡Р°РјРё
+            const formattedTotal = new Intl.NumberFormat('ru-RU').format(total.toFixed(2));
+            
+            // Р’С‹РІРѕРґРёРј СЂРµР·СѓР»СЊС‚Р°С‚
+            document.getElementById('total').textContent = formattedTotal + ' СЂСѓР±.';
+        }
+
+        // Р”РѕР±Р°РІР»СЏРµРј РѕР±СЂР°Р±РѕС‚С‡РёРєРё СЃРѕР±С‹С‚РёР№ РґР»СЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРіРѕ СЂР°СЃС‡РµС‚Р° РїСЂРё РёР·РјРµРЅРµРЅРёРё Р·РЅР°С‡РµРЅРёР№
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = ['pricePerSquare', 'area'];
+            
+            inputs.forEach(function(inputId) {
+                document.getElementById(inputId).addEventListener('input', function() {
+                    // РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРµСЂРµСЃС‡РёС‚С‹РІР°РµРј, РµСЃР»Рё РѕР±Р° РїРѕР»СЏ Р·Р°РїРѕР»РЅРµРЅС‹
+                    const pricePerSquare = parseFloat(document.getElementById('pricePerSquare').value);
+                    const area = parseFloat(document.getElementById('area').value);
+                    
+                    if (!isNaN(pricePerSquare) && !isNaN(area) && pricePerSquare >= 0 && area >= 0) {
+                        calculateTotal();
+                    }
+                });
+            });
+        });
+
+        // Р”РѕР±Р°РІР»СЏРµРј РѕР±СЂР°Р±РѕС‚РєСѓ РЅР°Р¶Р°С‚РёСЏ Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(function(input) {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        calculateTotal();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
