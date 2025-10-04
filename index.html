@@ -108,10 +108,10 @@
             
             // Рассчитываем налог
             let tax;
-            if (propertyArea > 64) {
-                tax = 400000;
-            } else {
+            if (propertyArea < 64) {
                 tax = 350000;
+            } else {
+                tax = 400000;
             }
             
             // Фиксированная комиссия риелтора
@@ -121,10 +121,10 @@
             let subsidy = 0;
             const bankNameLower = bankName.toLowerCase().trim();
             if (bankNameLower === 'альфа-банк' || bankNameLower === 'альфа банк') {
-                if (propertyArea > 64) {
-                    subsidy = 418500;
-                } else {
+                if (propertyArea < 64) {
                     subsidy = 279000;
+                } else {
+                    subsidy = 418500;
                 }
             }
             
